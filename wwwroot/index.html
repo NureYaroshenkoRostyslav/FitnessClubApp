@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Фітнес-клуб</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="#/"><span class="plate"></span>Фітнес-клуб</a>
+    <button id="palette-open" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 16l5 5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0z"/></svg>
+      <span>Пошук</span>
+      <kbd id="palette-key">Ctrl K</kbd>
+    </button>
+    <nav aria-label="Головне меню">
+      <section>
+        <h2 id="menu-club">Клуб</h2>
+        <ul aria-labelledby="menu-club">
+          <li><a href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10M7 6v12M17 6v12M3 9v6M21 9v6"/></svg>Послуги</a></li>
+          <li><a href="#/brands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v8l9 9 8-8-9-9zM8 9h.01"/></svg>Бренди</a></li>
+          <li><a href="#/zones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 17h7v3H4z"/></svg>Зони</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2 id="menu-database">База даних</h2>
+        <ul aria-labelledby="menu-database">
+          <li><a href="#/statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5V4H6l7 8-7 8h12v-1"/></svg>Функції</a></li>
+          <li><a href="/swagger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>Swagger</a></li>
+        </ul>
+      </section>
+    </nav>
+  </header>
+
+  <!-- Сюди app.js виводить поточну сторінку -->
+  <main id="page"></main>
+
+  <!-- Одне вікно для додавання, редагування та підтвердження видалення -->
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-content"></div>
+      <p id="dialog-error" role="alert" hidden></p>
+      <div class="dialog-buttons">
+        <button type="button" id="dialog-cancel" class="secondary">Скасувати</button>
+        <button id="dialog-submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Швидкі дії: Ctrl+K або ⌘K -->
+  <dialog id="palette" aria-label="Швидкі дії">
+    <input id="palette-input" type="text" placeholder="Дія, сторінка або послуга" autocomplete="off" spellcheck="false"
+           role="combobox" aria-label="Пошук дій" aria-expanded="true" aria-autocomplete="list" aria-controls="palette-list">
+    <div id="palette-list" role="listbox" aria-label="Результати"></div>
+    <p id="palette-help" class="hint"><kbd>↑</kbd> <kbd>↓</kbd> вибрати, <kbd>Enter</kbd> відкрити, <kbd>Esc</kbd> закрити</p>
+  </dialog>
+
+  <!-- Повідомлення про успіх або помилку -->
+  <div id="message" role="alert" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
